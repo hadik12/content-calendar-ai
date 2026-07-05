@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Content Calendar AI</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <header>
+    <h1>📅 Content Calendar AI</h1>
+    <p>Turn a brand guide into a month of platform-ready posts.</p>
+  </header>
+
+  <main>
+    <section class="panel form">
+      <label>Brand guide <span>(tone, audience, key topics)</span>
+        <textarea id="brand" rows="7">Brand: Northwind Coffee Roasters — a small-batch specialty coffee roaster with a monthly subscription box.
+Tone of voice: warm, knowledgeable and genuine; educational without being snobby; sustainability-minded.
+Audience: home coffee enthusiasts who want cafe-quality brewing at home, plus small cafes buying wholesale.
+Key topics: single-origin stories and the farmers behind them; brewing guides and tips; sustainability and fair sourcing; subscription perks and new releases; behind-the-scenes at the roastery.</textarea>
+      </label>
+
+      <div class="row">
+        <fieldset>
+          <legend>Platforms</legend>
+          <label class="chk"><input type="checkbox" value="Instagram" checked /> Instagram</label>
+          <label class="chk"><input type="checkbox" value="LinkedIn" checked /> LinkedIn</label>
+          <label class="chk"><input type="checkbox" value="TikTok" checked /> TikTok</label>
+          <label class="chk"><input type="checkbox" value="Twitter/X" checked /> Twitter/X</label>
+        </fieldset>
+        <div class="nums">
+          <label>Posts / week <input id="ppw" type="number" min="1" max="7" value="4" /></label>
+          <label>Weeks <input id="weeks" type="number" min="1" max="6" value="4" /></label>
+          <label>Start date <input id="start" type="date" /></label>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button id="generate">Generate plan</button>
+        <button id="export" class="secondary" disabled>Export CSV</button>
+        <span id="status"></span>
+      </div>
+    </section>
+
+    <section id="calendar" class="panel calendar" hidden></section>
+    <section id="detail" class="panel detail" hidden></section>
+  </main>
+
+  <script src="/static/calendar.js"></script>
+</body>
+</html>
